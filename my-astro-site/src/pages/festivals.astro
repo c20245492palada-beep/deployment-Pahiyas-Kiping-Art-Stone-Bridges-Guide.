@@ -31,6 +31,12 @@ import { festivals } from '../data/guide';
 			<div class="festival-list">
 				{festivals.map((festival) => (
 					<article class="festival" id={festival.slug}>
+						{festival.image && (
+							<figure class="festival-photo">
+								<img src={festival.image} alt={festival.imageAlt} loading="lazy" />
+								<figcaption>{festival.credit}</figcaption>
+							</figure>
+						)}
 						<p class="eyebrow">{festival.date}</p>
 						<h2>{festival.title}</h2>
 						<p class="description">{festival.description}</p>
@@ -93,6 +99,9 @@ import { festivals } from '../data/guide';
 	.catalog-intro h2 em { color: #bd3670; }
 	.festival-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 	.festival { display: flex; flex-direction: column; min-height: 340px; padding: 25px; background: #efeee8; scroll-margin-top: 24px; }
+	.festival-photo { position: relative; aspect-ratio: 16 / 9; margin: -25px -25px 22px; overflow: hidden; background: #d7d4ca; }
+	.festival-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.festival-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 7px 10px; background: rgba(36, 37, 30, .68); color: #f7f5ef; font-size: 9px; }
 	.festival .eyebrow { margin-bottom: 10px; }
 	h2 { margin: 0 0 15px; font-size: clamp(34px, 4vw, 46px); }
 	.festival > p:not(.eyebrow) { color: #6f6f65; font-size: 11px; line-height: 1.8; }
