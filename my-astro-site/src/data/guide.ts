@@ -36,26 +36,8 @@ export const landmarks = [
 		licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
 	},
 	{
-		slug: 'kamay-ni-hesus',
-		number: '03',
-		type: 'LUCBAN · PILGRIMAGE',
-		title: 'Kamay ni Hesus',
-		description:
-			'A hilltop pilgrimage complex at the foothills of Mount Banahaw, with Stations of the Cross along the climb to the Ascending Christ statue.',
-		details:
-			'The ascent is commonly described as roughly 300 steps, so wear comfortable shoes, bring water, and take breaks as needed.',
-		visitorNote: 'Expect larger crowds on May 15 and during Holy Week; check local visitor guidance before travelling.',
-		className: 'kamay-card',
-		image: '/images/kamay-ni-hesus.jpg',
-		imageAlt: 'Kamay ni Hesus pilgrimage hill in Lucban, Quezon',
-		credit: 'Irvin Parco Sto. Tomas · Wikimedia Commons · resized',
-		sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kamay_ni_Hesus_hill.JPG',
-		license: 'CC BY-SA 4.0',
-		licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-	},
-	{
 		slug: 'tayabas-basilica',
-		number: '04',
+		number: '03',
 		type: 'TAYABAS · CHURCH & HERITAGE',
 		title: 'Minor Basilica of St. Michael the Archangel',
 		description:
@@ -73,7 +55,7 @@ export const landmarks = [
 	},
 	{
 		slug: 'puente-de-isabel-ii',
-		number: '05',
+		number: '04',
 		type: 'TAYABAS · STONE BRIDGE',
 		title: 'Puente de Isabel II',
 		description:
@@ -91,7 +73,7 @@ export const landmarks = [
 	},
 	{
 		slug: 'puente-de-alitao',
-		number: '06',
+		number: '05',
 		type: 'TAYABAS · STONE BRIDGE',
 		title: 'Puente de Alitao',
 		description:
