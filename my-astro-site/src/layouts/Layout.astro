@@ -1,4 +1,6 @@
 ---
+import ThemeToggle from '../components/ThemeToggle.astro';
+
 interface Props {
 	title?: string;
 	description?: string;
@@ -21,17 +23,117 @@ const {
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem('kiping-stone-theme');
+			const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme;
+			document.documentElement.dataset.theme = theme;
+			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141510' : '#f7f5ef');
+		</script>
 	</head>
 	<body>
 		<slot />
+		<ThemeToggle />
 	</body>
 </html>
 
-<style>
+<style is:global>
 	html,
 	body {
 		margin: 0;
 		width: 100%;
 		height: 100%;
+	}
+
+	html[data-theme='dark'] {
+		color-scheme: dark;
+		background: #141510;
+	}
+
+	html[data-theme='dark'] body {
+		background: #141510 !important;
+		color: #efede5 !important;
+	}
+
+	html[data-theme='dark'] :is(.site-header, .detail-header, .site-footer, footer) {
+		border-color: #393a32 !important;
+		background-color: #1b1c17 !important;
+		color: #efede5 !important;
+	}
+
+	html[data-theme='dark'] :is(.hero, .places, .detail-hero, .visit-hero, .landmark, .festival, .visitor-grid article, .etiquette, .thank-you) {
+		background-color: #1e1f1a !important;
+		color: #efede5 !important;
+	}
+
+	html[data-theme='dark'] :is(.festival-band, .contact, .visit-contact, .page-prompt) {
+		background-color: #25261f !important;
+		color: #efede5 !important;
+	}
+
+	html[data-theme='dark'] :is(.brand-light, .hero-intro, .hero-index, .hero-bottom, .intro-note p, .small-note, .stats-row span, .section-heading > p, .photo-credit, .place-card > p, .explore-pages p, .detail-hero > p:not(.eyebrow), .visit-hero > p:not(.eyebrow), .visitor-grid p, .visitor-caution, .landmark-photo figcaption, .landmark > div > p:not(.eyebrow), .landmark aside span, .festival > p:not(.eyebrow), .festival aside span, .etiquette-grid p, .message, .contact-copy > p:last-child) {
+		color: #b8b6ab !important;
+	}
+
+	html[data-theme='dark'] :is(.eyebrow, .section-label, .place-meta, .visitor-number, .landmark aside strong, .festival aside strong) {
+		color: #e58aae !important;
+	}
+
+	html[data-theme='dark'] :is(h1 em, h2 em, .brand-mark, .brand span, .hero-index span, .back-link span, .place-arrow) {
+		color: #e58aae !important;
+	}
+
+	html[data-theme='dark'] :is(.site-header nav a, .detail-header nav a) {
+		color: #c4c2b8 !important;
+	}
+
+	html[data-theme='dark'] :is(.site-header nav a:hover, .detail-header nav a:hover, .site-header nav a[aria-current='page'], .detail-header nav a[aria-current='page']) {
+		color: #e58aae !important;
+	}
+
+	html[data-theme='dark'] :is(.hero-bottom, .explore-pages, .landmark-photo figcaption, .etiquette-grid article) {
+		border-color: #3b3c34 !important;
+	}
+
+	html[data-theme='dark'] :is(.hero-stamp, .place-number, .place-arrow, .landmark-number) {
+		background-color: #292a24 !important;
+		color: #efede5 !important;
+	}
+
+	html[data-theme='dark'] .round-link {
+		border-color: #4a4b41 !important;
+	}
+
+	html[data-theme='dark'] .route-line i {
+		background-color: #4a4b41 !important;
+	}
+
+	html[data-theme='dark'] :is(.site-footer a, footer a) {
+		color: #efede5 !important;
+	}
+
+	html[data-theme='dark'] .place-image,
+	html[data-theme='dark'] .festival-photo {
+		background-color: #292a24 !important;
+	}
+
+	html[data-theme='dark'] .theme-toggle {
+		border-color: #53544a;
+		background: #25261f;
+		color: #efede5;
+	}
+
+	html[data-theme='dark'] .theme-toggle:focus-visible {
+		outline-color: #e58aae;
+	}
+
+	::selection {
+		background: #bd3670;
+		color: #fff;
+	}
+
+	html[data-theme='dark'] ::selection {
+		background: #e58aae;
+		color: #141510;
 	}
 </style>

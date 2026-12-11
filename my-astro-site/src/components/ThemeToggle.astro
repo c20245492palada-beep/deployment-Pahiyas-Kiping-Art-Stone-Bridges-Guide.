@@ -1,0 +1,66 @@
+<button
+	class="theme-toggle"
+	type="button"
+	data-theme-toggle
+	aria-label="Switch to dark mode"
+	aria-pressed="false"
+	title="Switch to dark mode"
+>
+	<span data-theme-icon aria-hidden="true">☾</span>
+</button>
+
+<script>
+	type Theme = 'light' | 'dark';
+
+	const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	const icon = toggle?.querySelector<HTMLElement>('[data-theme-icon]');
+
+	if (toggle && icon) {
+		const updateToggle = (theme: Theme) => {
+			const nextTheme = theme === 'dark' ? 'light' : 'dark';
+			toggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+			toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+			toggle.setAttribute('title', `Switch to ${nextTheme} mode`);
+			icon.textContent = theme === 'dark' ? '☀' : '☾';
+		};
+
+		updateToggle(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+		toggle.addEventListener('click', () => {
+			const theme: Theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			document.documentElement.dataset.theme = theme;
+			localStorage.setItem('kiping-stone-theme', theme);
+			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141510' : '#f7f5ef');
+			updateToggle(theme);
+		});
+	}
+</script>
+
+<style>
+	.theme-toggle {
+		position: fixed;
+		right: 22px;
+		bottom: 22px;
+		z-index: 20;
+		display: grid;
+		width: 44px;
+		height: 44px;
+		place-items: center;
+		border: 1px solid #d5d2c8;
+		border-radius: 50%;
+		background: #f7f5ef;
+		color: #24251e;
+		box-shadow: 0 3px 14px rgba(36, 37, 30, .16);
+		font-size: 21px;
+		line-height: 1;
+		cursor: pointer;
+		transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+	}
+
+	.theme-toggle:hover { transform: translateY(-2px); }
+	.theme-toggle:focus-visible { outline: 2px solid #bd3670; outline-offset: 3px; }
+
+	@media (max-width: 600px) {
+		.theme-toggle { right: 14px; bottom: 14px; }
+	}
+</style>
