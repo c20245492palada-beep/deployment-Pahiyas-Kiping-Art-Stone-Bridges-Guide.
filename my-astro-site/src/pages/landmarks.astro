@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { landmarks } from '../data/guide';
+---
+
+<Layout
+	title="Landmarks — Kiping & Stone"
+	description="Explore the heritage church, stone bridge, and pilgrimage site of Lucban and Tayabas, Quezon."
+>
+	<header class="detail-header">
+		<a class="brand" href="/" aria-label="Kiping and Stone home"><span aria-hidden="true">✳</span> KIPING &amp; STONE</a>
+		<nav aria-label="Main navigation">
+			<a href="/">Home</a>
+			<a href="/" aria-current="page">Landmarks</a>
+			<a href="/festivals">Festivals</a>
+			<a href="/visit">Visit</a>
+		</nav>
+	</header>
+	<main>
+		<section class="detail-hero">
+			<p class="eyebrow">LUCBAN & TAYABAS · QUEZON</p>
+			<h1>Stories set<br />in <em>stone.</em></h1>
+			<p>From a centuries-old parish to a five-arched bridge and a pilgrimage on the slopes of Mount Banahaw.</p>
+			<a href="/#highlights" class="back-link">Back to featured highlights <span aria-hidden="true">↗</span></a>
+		</section>
+		<section class="landmark-catalog" aria-label="Landmark guide">
+			<div class="catalog-intro">
+				<p class="eyebrow">THE HERITAGE & LANDMARKS</p>
+				<h2>Six places to <em>begin.</em></h2>
+			</div>
+			<div class="landmark-list">
+				{landmarks.map((landmark) => (
+					<article class="landmark" id={landmark.slug}>
+						<div class="landmark-number">{landmark.number}</div>
+						<figure class="landmark-photo">
+							<img src={landmark.image} alt={landmark.imageAlt} loading="lazy" />
+							<figcaption>
+								<a href={landmark.sourceUrl} target="_blank" rel="noreferrer">{landmark.credit}</a>
+								<span> · </span>
+								<a href={landmark.licenseUrl} target="_blank" rel="noreferrer">{landmark.license}</a>
+							</figcaption>
+						</figure>
+						<div>
+							<p class="eyebrow">{landmark.type}</p>
+							<h2>{landmark.title}</h2>
+							<p class="description">{landmark.description}</p>
+							<p>{landmark.details}</p>
+							<aside><strong>VISITOR NOTE</strong><span>{landmark.visitorNote}</span></aside>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+		<section class="page-prompt">
+			<p class="eyebrow">KEEP EXPLORING</p>
+			<h2>Come for the landmarks.<br /><em>Stay for the traditions.</em></h2>
+			<a href="/visit" class="back-link">Plan your visit <span aria-hidden="true">↗</span></a>
+		</section>
+	</main>
+	<footer><a href="/">KIPING &amp; STONE</a><span>LUCBAN & TAYABAS · QUEZON</span></footer>
+</Layout>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(body) { margin: 0; background: #f7f5ef; color: #24251e; font-family: Arial, Helvetica, sans-serif; }
+	:global(a) { color: inherit; }
+	.detail-header { min-height: 76px; padding: 0 7.1%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e1d8; }
+	.brand { text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+	.brand span { margin-right: 8px; color: #bd3670; font-size: 20px; vertical-align: -2px; }
+	nav { display: flex; gap: 30px; font-size: 11px; }
+	nav a { text-decoration: none; color: #696960; }
+	nav [aria-current="page"] { color: #bd3670; }
+	.detail-hero { padding: 92px 14% 75px; background: #eeece3; }
+	.eyebrow { margin: 0 0 17px; color: #a03b66; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+	h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; }
+	h1 { margin: 0; font-size: clamp(58px, 8vw, 92px); line-height: .96; }
+	h1 em, h2 em { color: #bd3670; font-weight: 400; }
+	.detail-hero > p:not(.eyebrow) { max-width: 470px; margin: 22px 0 25px; color: #6f6f65; font-size: 13px; line-height: 1.8; }
+	.back-link { display: inline-block; padding-bottom: 8px; border-bottom: 1px solid #bd3670; text-decoration: none; font-size: 11px; font-weight: 700; }
+	.back-link span { margin-left: 15px; color: #bd3670; }
+	.landmark-catalog { max-width: 1240px; margin: 0 auto; padding: 75px 6% 80px; }
+	.catalog-intro { margin: 0 0 30px; }
+	.catalog-intro h2 { font-size: clamp(36px, 5vw, 54px); }
+	.catalog-intro h2 em { color: #bd3670; }
+	.landmark-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+	.landmark { position: relative; display: flex; flex-direction: column; padding: 25px 22px 22px; background: #efeee8; scroll-margin-top: 24px; }
+	.landmark-number { position: absolute; z-index: 1; top: 39px; right: 36px; width: 39px; height: 39px; display: grid; place-items: center; background: #dce1bd; color: #bd3670; font-family: Georgia, serif; font-size: 16px; }
+	.landmark-photo { margin: 0 0 20px; }
+	.landmark-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+	.landmark-photo figcaption { margin-top: 7px; color: #77776e; font-size: 9px; line-height: 1.5; }
+	.landmark-photo a { text-underline-offset: 2px; }
+	.landmark .eyebrow { margin-bottom: 10px; }
+	h2 { margin: 0 0 15px; font-size: clamp(30px, 4vw, 43px); }
+	.landmark > div > p:not(.eyebrow) { color: #6f6f65; font-size: 11px; line-height: 1.8; }
+	.landmark .description { color: #33342d !important; font-size: 14px !important; }
+	.landmark aside { display: flex; flex-direction: column; gap: 5px; margin-top: auto; padding-top: 15px; font-size: 10px; line-height: 1.7; }
+	.landmark aside strong { color: #a03b66; font-size: 8px; letter-spacing: .1em; }
+	.landmark aside span { color: #6f6f65; }
+	.page-prompt { padding: 65px 14% 75px; background: #34372d; color: #f7f5ef; }
+	.page-prompt h2 { margin-bottom: 22px; font-size: clamp(34px, 5vw, 54px); }
+	.page-prompt h2 em { color: #d5df8e; }
+	footer { display: flex; justify-content: space-between; padding: 24px 7.1%; background: #eae8df; color: #77776e; font-size: 8px; letter-spacing: .13em; }
+	footer a { color: #24251e; font-weight: 700; text-decoration: none; }
+	@media (max-width: 900px) {
+		.landmark-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 600px) {
+		.detail-header { padding: 0 6%; }
+		nav { gap: 13px; font-size: 10px; }
+		.detail-hero, .page-prompt { padding-left: 8%; padding-right: 8%; }
+		.landmark-catalog { padding-left: 8%; padding-right: 8%; }
+		.landmark-list { grid-template-columns: 1fr; }
+		.landmark { min-height: 0; }
+		footer { padding: 22px 6%; }
+	}
+</style>

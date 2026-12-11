@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const contactStatus = Astro.url.searchParams.get('contact');
+---
+
+<Layout
+	title="Plan Your Visit — Kiping & Stone"
+	description="Practical visitor information for Lucban and Tayabas, Quezon, including travel tips, festival timing, and tourism desk hours."
+>
+	<header class="detail-header">
+		<a class="brand" href="/" aria-label="Kiping and Stone home"><span aria-hidden="true">✳</span> KIPING &amp; STONE</a>
+		<nav aria-label="Main navigation">
+			<a href="/">Home</a>
+			<a href="/landmarks">Landmarks</a>
+			<a href="/festivals">Festivals</a>
+			<a href="/" aria-current="page">Visit</a>
+		</nav>
+	</header>
+	<main>
+		<section class="visit-hero">
+			<p class="eyebrow">VISITOR GUIDE · QUEZON PROVINCE</p>
+			<h1>Take the scenic<br /><em>way.</em></h1>
+			<p>A few practical notes for getting between Lucban and Tayabas, and making time for the things that matter.</p>
+			<a class="map-link" href="https://www.google.com/maps/search/Lucban+and+Tayabas+Quezon+Philippines" target="_blank" rel="noreferrer">Open the area map <span aria-hidden="true">↗</span></a>
+		</section>
+		<section class="visitor-info" aria-labelledby="visitor-info-title">
+			<p class="eyebrow">PRACTICAL VISITOR INFORMATION</p>
+			<h2 id="visitor-info-title">Know before<br />you <em>go.</em></h2>
+			<div class="visitor-grid">
+				<article>
+					<span class="visitor-number">01</span>
+					<h3>Getting here</h3>
+					<p>A common route is to travel first to Lucena City, then continue by jeepney or van toward Lucban or Tayabas. Check current terminals, routes, and departure times before you leave.</p>
+				</article>
+				<article>
+					<span class="visitor-number">02</span>
+					<h3>Between the towns</h3>
+					<p>Lucban and Tayabas are roughly 20–30 minutes apart by road in normal conditions. Jeepneys and tricycles serve local routes; festival traffic and road closures can add time.</p>
+				</article>
+				<article>
+					<span class="visitor-number">03</span>
+					<h3>Best time to visit</h3>
+					<p>May is the liveliest month, with Pahiyas and Mayohan celebrations around May 15. For a quieter visit, choose a non-festival date and confirm attraction hours locally.</p>
+				</article>
+				<article>
+					<span class="visitor-number">04</span>
+					<h3>Tourism desk hours</h3>
+					<p>Local government offices are typically open weekdays, around 8:00 AM–5:00 PM. Tourism desk staffing, holiday closures, and festival schedules may differ—contact the Lucban or Tayabas LGU to confirm before visiting.</p>
+				</article>
+			</div>
+			<p class="visitor-caution">Road, transport, attraction, and tourism office information can change. Confirm the latest details with local authorities, especially for May 15 and public holidays.</p>
+		</section>
+		<section class="visit-contact" id="contact">
+			<div class="contact-copy">
+				<p class="eyebrow">TOURISM INQUIRY · VISITOR FEEDBACK</p>
+				<h2>Need a hand<br />planning your <em>visit?</em></h2>
+				<p>Send a question or share a tip for fellow travelers. Please avoid including sensitive personal information.</p>
+			</div>
+			<ContactForm returnTo="/visit" status={contactStatus} />
+		</section>
+	</main>
+	<footer><a href="/">KIPING &amp; STONE</a><span>LUCBAN & TAYABAS · QUEZON</span></footer>
+</Layout>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(body) { margin: 0; background: #f7f5ef; color: #24251e; font-family: Arial, Helvetica, sans-serif; }
+	:global(a) { color: inherit; }
+	.detail-header { min-height: 76px; padding: 0 7.1%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e1d8; }
+	.brand { text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+	.brand span { margin-right: 8px; color: #bd3670; font-size: 20px; vertical-align: -2px; }
+	nav { display: flex; gap: 30px; font-size: 11px; }
+	nav a { text-decoration: none; color: #696960; }
+	nav [aria-current="page"] { color: #bd3670; }
+	.visit-hero { padding: 92px 14% 82px; background: #eeece3; }
+	.eyebrow { margin: 0 0 17px; color: #a03b66; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+	h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; }
+	h1 { margin: 0; font-size: clamp(58px, 8vw, 92px); line-height: .96; }
+	h1 em, h2 em { color: #bd3670; font-weight: 400; }
+	.visit-hero > p:not(.eyebrow) { max-width: 470px; margin: 22px 0 25px; color: #6f6f65; font-size: 13px; line-height: 1.8; }
+	.map-link { display: inline-block; padding: 13px 17px; background: #bd3670; color: #f7f5ef; text-decoration: none; font-size: 10px; font-weight: 700; }
+	.map-link span { margin-left: 17px; color: #d5df8e; }
+	.visitor-info { max-width: 1240px; margin: 0 auto; padding: 75px 6% 85px; }
+	.visitor-info h2 { margin: 0 0 34px; font-size: clamp(38px, 5vw, 58px); line-height: 1.02; }
+	.visitor-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+	.visitor-grid article { display: grid; grid-template-columns: 44px minmax(180px, .7fr) minmax(0, 1.3fr); column-gap: 18px; align-items: center; padding: 23px; background: #efeee8; }
+	.visitor-number { color: #bd3670; font-family: Georgia, serif; font-size: 18px; }
+	.visitor-grid h3 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
+	.visitor-grid p { max-width: 480px; margin: 0; color: #6f6f65; font-size: 11px; line-height: 1.8; }
+	.visitor-grid article p { grid-column: 3; grid-row: 1; }
+	.visitor-caution { margin: 23px 0 0; color: #8d8c82; font-size: 9px; line-height: 1.7; }
+	.visit-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; padding: 75px 11.2% 85px; background: #34372d; color: #f7f5ef; }
+	.visit-contact .eyebrow { color: #d5df8e; }
+	.visit-contact h2 { margin: 0; font-size: clamp(38px, 4.5vw, 58px); line-height: 1.03; }
+	.visit-contact h2 em { color: #d5df8e; }
+	.contact-copy > p:last-child { max-width: 360px; margin-top: 20px; color: #c5c4ba; font-size: 12px; line-height: 1.8; }
+	footer { display: flex; justify-content: space-between; padding: 24px 7.1%; background: #eae8df; color: #77776e; font-size: 8px; letter-spacing: .13em; }
+	footer a { color: #24251e; font-weight: 700; text-decoration: none; }
+	@media (max-width: 760px) {
+		.detail-header { padding: 0 6%; }
+		nav { gap: 13px; font-size: 10px; }
+		.visit-hero, .visitor-info { padding-left: 8%; padding-right: 8%; }
+		.visit-contact { gap: 35px; padding-left: 8%; padding-right: 8%; }
+	}
+	@media (max-width: 540px) {
+		.visitor-grid, .visit-contact { grid-template-columns: 1fr; }
+		.visitor-grid article { grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; row-gap: 8px; }
+		.visitor-grid article h3 { grid-column: 2; grid-row: 1; }
+		.visitor-grid article p { grid-column: 2; grid-row: 2; }
+		.visit-contact { gap: 25px; }
+		footer { padding: 22px 6%; }
+	}
+</style>

@@ -1,0 +1,42 @@
+---
+interface Props {
+	returnTo?: '/' | '/visit';
+	status?: string | null;
+}
+
+const { returnTo = '/', status = null } = Astro.props;
+---
+
+<form class="contact-form" action="/api/contact" method="POST">
+	<input type="hidden" name="returnTo" value={returnTo} />
+	<div class="contact-trap" aria-hidden="true">
+		<label for="contact-website">Leave this field empty</label>
+		<input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+	</div>
+	<label for="contact-name">Your name</label>
+	<input class="form-control" id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+	<label for="contact-email">Email address</label>
+	<input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+	<label for="contact-message">Your message</label>
+	<textarea class="form-control" id="contact-message" name="message" rows="4" maxlength="5000" required></textarea>
+	<p class="form-feedback" aria-live="polite">
+		{status === 'invalid'
+			? 'Please check your details and try again.'
+			: status === 'error'
+				? 'We couldn’t send your message just now. Please try again later.'
+				: ''}
+	</p>
+	<button type="submit">Send message <span aria-hidden="true">↗</span></button>
+</form>
+
+<style>
+	.contact-form { position: relative; display: flex; flex-direction: column; }
+	.contact-trap { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+	.contact-form label { margin: 0 0 7px; color: #d8d7ce; font-size: 10px; }
+	.contact-form .form-control { width: 100%; margin-bottom: 18px; padding: 11px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 0; background: rgba(255,255,255,.04); color: #f7f5ef; font: inherit; font-size: 13px; }
+	.contact-form textarea { min-height: 110px; resize: vertical; }
+	.contact-form .form-control:focus { outline: 2px solid #d5df8e; outline-offset: 2px; }
+	.form-feedback { min-height: 18px; margin: -4px 0 12px; color: #f1b1c9; font-size: 10px; line-height: 1.6; }
+	.contact-form button { align-self: flex-start; padding: 13px 17px; border: 0; background: #d5df8e; color: #24251e; font-size: 10px; font-weight: 700; cursor: pointer; }
+	.contact-form button span { margin-left: 20px; color: #bd3670; font-size: 14px; }
+</style>

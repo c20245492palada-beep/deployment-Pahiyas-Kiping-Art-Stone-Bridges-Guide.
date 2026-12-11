@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<main class="thank-you">
+		<a class="brand" href="/" aria-label="Kiping and Stone home">
+			<span aria-hidden="true">✳</span> KIPING &amp; STONE
+		</a>
+		<p class="eyebrow">MESSAGE RECEIVED</p>
+		<h1>Salamat.<br /><em>Talk soon.</em></h1>
+		<p class="message">Thanks for reaching out. Your note is on its way, and we’ll be in touch.</p>
+		<a class="back-link" href="/">Back to the field guide <span aria-hidden="true">↗</span></a>
+	</main>
+</Layout>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(body) { margin: 0; background: #eeece3; color: #24251e; font-family: Arial, Helvetica, sans-serif; }
+	.thank-you { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 10vw 14%; }
+	.brand { margin-bottom: auto; color: inherit; text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+	.brand span { margin-right: 8px; color: #bd3670; font-size: 20px; vertical-align: -2px; }
+	.eyebrow { margin: 0 0 22px; color: #74746c; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+	h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(58px, 9vw, 100px); font-weight: 400; line-height: .96; letter-spacing: -.05em; }
+	h1 em { color: #bd3670; font-weight: 400; }
+	.message { max-width: 360px; margin: 25px 0; color: #74746c; font-size: 14px; line-height: 1.8; }
+	.back-link { padding-bottom: 8px; border-bottom: 1px solid #bd3670; text-decoration: none; font-size: 11px; font-weight: 700; }
+	.back-link span { padding-left: 18px; color: #bd3670; }
+	@media (max-width: 540px) { .thank-you { padding: 12vw 8%; } }
+</style>

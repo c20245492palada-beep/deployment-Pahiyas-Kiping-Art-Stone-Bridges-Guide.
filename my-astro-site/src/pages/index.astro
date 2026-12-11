@@ -1,0 +1,357 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { featuredHighlights, festivals } from '../data/guide';
+
+const contactStatus = Astro.url.searchParams.get('contact');
+---
+
+<Layout>
+	<header class="site-header">
+		<a class="brand" href="#home" aria-label="Kiping and Stone home">
+			<span class="brand-mark" aria-hidden="true">✳</span>
+			<span>KIPING <span class="brand-light">&</span> STONE</span>
+		</a>
+		<nav aria-label="Main navigation">
+			<a href="#home">Home</a>
+			<a href="/landmarks">Landmarks</a>
+			<a href="/festivals">Festivals</a>
+			<a href="/visit">Plan your visit</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" id="home">
+			<div class="hero-copy">
+				<p class="eyebrow"><span class="eyebrow-line"></span> A FIELD GUIDE TO QUEZON</p>
+				<h1>Lucban <em>&</em><br />Tayabas</h1>
+				<p class="hero-intro">Harvest colors. Heritage in stone.</p>
+				<div class="hero-index"><span>14°</span> 50′ N &nbsp;·&nbsp; 121° 35′ E</div>
+			</div>
+			<div class="hero-art" role="img" aria-label="Pahiyas Festival decorations above San Luis Obispo Parish Church in Lucban, Quezon">
+				<div class="sun-disc"></div>
+				<div class="hero-photo"></div>
+				<div class="kiping kiping-one"></div>
+				<div class="kiping kiping-two"></div>
+				<div class="kiping kiping-three"></div>
+				<div class="hero-stamp"><span>LUCBAN</span><i>✳</i><span>TAYABAS</span></div>
+				<p class="photo-caption">PAHIYAS FESTIVAL <span>·</span> PHOTO PROVIDED BY SITE OWNER</p>
+			</div>
+			<div class="hero-bottom">
+				<span>LOCAL COLOR, OLD SOUL</span>
+				<span>SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span>
+			</div>
+		</section>
+
+		<section class="intro section-wrap">
+			<div class="section-label"><span>01</span> TWO TOWNS, ONE JOURNEY</div>
+			<div class="intro-content">
+				<h2>A little closer<br />to the <em>heart</em> of Quezon.</h2>
+				<div class="intro-note">
+					<p>
+						Set beneath Mount Banahaw, Lucban and Tayabas bring together harvest
+						festivals, historic stonework, pilgrimage, and Quezon’s local flavors.
+					</p>
+					<p class="small-note">COME FOR THE FESTIVAL. STAY FOR THE STORIES.</p>
+				</div>
+			</div>
+			<div class="stats-row">
+				<div><strong>2</strong><span>neighboring towns</span></div>
+				<div><strong>1</strong><span>unforgettable May</span></div>
+				<div><strong>∞</strong><span>ways to take it in</span></div>
+				<div class="stats-flower" aria-hidden="true">✳</div>
+			</div>
+		</section>
+
+		<section class="places section-wrap" id="places">
+			<div class="section-heading">
+				<div>
+					<div class="section-label"><span>02</span> THE SIGHTS & STOPS</div>
+					<h2>A first look at <em>Lucban & Tayabas.</em></h2>
+				</div>
+				<p>Three highlights to get<br />your journey started.</p>
+			</div>
+			<div class="place-grid" id="highlights">
+				{featuredHighlights.map((place) => (
+					<article class={`place-card ${place.className}`}>
+						<div class={`place-image ${place.className}`}>
+							<img src={place.image} alt={place.imageAlt} loading="lazy" />
+							<span class="place-number">{place.number}</span>
+							<a class="place-arrow" href={place.href} aria-label={`Explore ${place.title}`}>↗</a>
+						</div>
+						{place.className === 'festival-card' ? (
+							<p class="photo-credit">{place.credit}</p>
+						) : (
+							<p class="photo-credit">
+								<a href={place.sourceUrl} target="_blank" rel="noreferrer">{place.credit}</a>
+								<span> · </span>
+								<a href={place.licenseUrl} target="_blank" rel="noreferrer">{place.license}</a>
+							</p>
+						)}
+						<div class="place-meta">{place.type}</div>
+						<h3><a href={place.href}>{place.title}</a></h3>
+						<p>{place.description}</p>
+					</article>
+				))}
+			</div>
+			<div class="explore-pages">
+				<p>Want the full story?</p>
+				<a href="/landmarks">Explore all landmarks <span aria-hidden="true">↗</span></a>
+				<a href="/festivals">Explore the festivals <span aria-hidden="true">↗</span></a>
+				<a href="/visit">Plan your visit <span aria-hidden="true">↗</span></a>
+			</div>
+		</section>
+
+		<section class="festival-band" id="traditions">
+			<div class="festival-art" aria-hidden="true">
+				<div class="festival-circle circle-back"></div>
+				<div class="festival-circle circle-front"></div>
+				<div class="festival-kiping">✳</div>
+				<span class="art-caption">A HARVEST OF COLOR</span>
+			</div>
+			<div class="festival-content">
+				<div class="section-label"><span>03</span> THE TOWNS COME ALIVE</div>
+				<h2>May is a<br /><em>state of mind.</em></h2>
+				<p class="festival-lede">
+					Two celebrations. Two distinct rhythms. One very good reason to plan your
+					visit around May.
+				</p>
+				<div class="tradition-list">
+					{festivals.slice(0, 2).map((tradition) => (
+						<article class="tradition">
+							<span class="tradition-date">{tradition.date}</span>
+							<div><h3>{tradition.title}</h3><p>{tradition.copy}</p></div>
+							<span class="tradition-mark" aria-hidden="true">↗</span>
+						</article>
+					))}
+				</div>
+				<p class="festival-footnote">DATES AND ACTIVITIES MAY VARY YEAR TO YEAR — CHECK LOCAL ADVISORIES BEFORE YOU GO.</p>
+			</div>
+		</section>
+
+		<section class="plan section-wrap" id="plan">
+			<div class="section-label"><span>04</span> MAKE A DAY OF IT</div>
+			<div class="plan-main">
+				<h2>Leave room<br />for <em>one more stop.</em></h2>
+				<div class="plan-aside">
+					<p>Take your time between Lucban and Tayabas. Ask locally about access, opening hours, and festival schedules before setting out.</p>
+					<a class="round-link" href="https://www.google.com/maps/search/Lucban+and+Tayabas+Quezon+Philippines" target="_blank" rel="noreferrer">
+						<span>EXPLORE<br />THE MAP</span><b aria-hidden="true">↗</b>
+					</a>
+				</div>
+			</div>
+			<div class="route-line"><span>LUCBAN</span><i></i><b>✳</b><i></i><span>TAYABAS</span></div>
+			<div class="travel-details">
+				<article>
+					<p class="travel-label">GETTING AROUND</p>
+					<h3>Two towns, one short ride.</h3>
+					<p>Lucban and Tayabas are roughly 20–30 minutes apart by road. Jeepneys and tricycles connect the area, but routes and road access can change during festival days.</p>
+				</article>
+				<article>
+					<p class="travel-label">A TASTE OF QUEZON</p>
+					<h3>Leave room for a local favorite.</h3>
+					<ul>
+						<li><strong>Lucban</strong> — pancit habhab and garlicky longganisa.</li>
+						<li><strong>Tayabas</strong> — budin, a baked cassava cake, and suman.</li>
+					</ul>
+				</article>
+			</div>
+			<p class="travel-caution">MAY 15 BRINGS CROWDS AND POSSIBLE ROAD CLOSURES IN BOTH TOWN CENTERS. CHECK LOCAL ADVISORIES FOR THE CURRENT PROCESSION ROUTES, TRANSPORT, AND EVENT TIMES.</p>
+		</section>
+
+		<section class="contact" id="contact">
+			<div class="contact-copy">
+				<div class="section-label"><span>05</span> SEND A NOTE</div>
+				<h2>Have a local tip<br />or a <em>question?</em></h2>
+				<p>We’d love to hear what brought you to the guide. Send a note and we’ll get back to you.</p>
+			</div>
+			<ContactForm status={contactStatus} />
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✳</span><span>KIPING <span class="brand-light">&</span> STONE</span></a>
+		<p>A little field guide to Lucban & Tayabas, Quezon.</p>
+		<a href="#home" class="back-top">BACK TO TOP ↑</a>
+		<span class="footer-note">MADE FOR THE CURIOUS · QUEZON, PH</span>
+	</footer>
+</Layout>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(html) { scroll-behavior: smooth; background: #f7f5ef; }
+	:global(body) { margin: 0; color: #24251e; font-family: Arial, Helvetica, sans-serif; }
+	:global(a) { color: inherit; }
+	.site-header { height: 78px; padding: 0 7.1%; display: flex; align-items: center; justify-content: space-between; background: #f7f5ef; }
+	.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 11px; letter-spacing: .15em; font-weight: 700; }
+	.brand-mark { color: #bd3670; font-size: 22px; line-height: 1; }
+	.brand-light { color: #8a897e; font-weight: 400; }
+	.site-header nav { display: flex; align-items: center; gap: 37px; font-size: 12px; }
+	.site-header nav a { color: #696960; text-decoration: none; }
+	.hero { min-height: 595px; padding: 54px 7.1% 0; position: relative; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; overflow: hidden; background: #eeece3; }
+	.hero-copy { z-index: 1; padding-bottom: 65px; }
+	.eyebrow, .section-label { margin: 0; font-size: 9px; font-weight: 700; letter-spacing: .15em; color: #717167; }
+	.eyebrow { display: flex; align-items: center; gap: 12px; }
+	.eyebrow-line { width: 27px; height: 1px; background: #bd3670; }
+	h1, h2, h3, p { margin-top: 0; }
+	h1 { margin: 27px 0 19px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(56px, 6vw, 82px); line-height: .96; letter-spacing: -.055em; font-weight: 400; }
+	h1 em, h2 em { color: #bd3670; font-weight: 400; }
+	.hero-intro { max-width: 380px; color: #66675e; font-size: 14px; line-height: 1.8; }
+	.hero-index { margin-top: 54px; color: #85847a; font-size: 9px; letter-spacing: .11em; }
+	.hero-index span { color: #bd3670; font-family: Georgia, serif; font-size: 20px; letter-spacing: 0; }
+	.hero-art { position: relative; height: 450px; margin: -4px 0 34px 22px; }
+	.hero-photo { position: absolute; inset: 30px 19px 25px 35px; background: linear-gradient(180deg,rgba(26,42,29,.03),rgba(26,42,29,.2)),url('/images/pahiyas-lucban.jpg') center 53%/cover; clip-path: polygon(13% 0,100% 0,100% 88%,83% 100%,0 100%,0 15%); }
+	.sun-disc { position: absolute; top: 3px; right: 51px; width: 100px; height: 100px; border-radius: 50%; background: #d3db83; mix-blend-mode: multiply; z-index: 1; }
+	.kiping { position: absolute; z-index: 2; width: 88px; height: 88px; clip-path: polygon(50% 0,62% 30%,94% 16%,79% 49%,100% 68%,66% 70%,64% 100%,43% 75%,15% 97%,26% 64%,0 44%,34% 39%,32% 8%); }
+	.kiping-one { bottom: 1px; left: 3px; background: #bd3670; transform: rotate(-12deg); }
+	.kiping-two { top: 30px; left: 8px; width: 55px; height: 55px; background: #a4b64d; transform: rotate(17deg); }
+	.kiping-three { right: 0; bottom: 73px; width: 54px; height: 54px; background: #e7a54a; transform: rotate(23deg); }
+	.hero-stamp { position: absolute; right: 20px; bottom: 2px; display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #f7f5ef; font-size: 8px; letter-spacing: .13em; }
+	.hero-stamp i { color: #bd3670; font-size: 14px; font-style: normal; }
+	.photo-caption { position: absolute; left: 40px; bottom: -7px; color: #77786e; font-size: 8px; letter-spacing: .13em; }
+	.photo-caption span { color: #bd3670; }
+	.hero-bottom { position: absolute; bottom: 0; left: 7.1%; right: 7.1%; display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid #d8d6cd; color: #7b7b72; font-size: 8px; letter-spacing: .14em; }
+	.hero-bottom b { margin-left: 12px; color: #bd3670; font-size: 13px; }
+	.section-wrap { padding-left: 11.2%; padding-right: 11.2%; }
+	.intro { padding-top: 103px; padding-bottom: 88px; }
+	.section-label { display: flex; gap: 12px; align-items: center; }
+	.section-label span { color: #bd3670; }
+	.intro-content { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: end; padding-top: 27px; }
+	h2 { margin-bottom: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(39px, 4.5vw, 58px); line-height: 1.03; letter-spacing: -.045em; font-weight: 400; }
+	.intro-note { max-width: 330px; padding-bottom: 7px; }
+	.intro-note p, .plan-aside p { color: #74746c; font-size: 13px; line-height: 1.8; }
+	.small-note { margin: 22px 0 0; color: #9a998f !important; font-size: 8px !important; letter-spacing: .13em; }
+	.stats-row { display: grid; grid-template-columns: repeat(3, 1fr) 70px; margin-top: 58px; padding-top: 24px; border-top: 1px solid #dfddd5; }
+	.stats-row div:not(.stats-flower) { display: flex; flex-direction: column; gap: 7px; }
+	.stats-row strong { font-family: Georgia, serif; font-size: 30px; font-weight: 400; }
+	.stats-row span { color: #85847b; font-size: 10px; }
+	.stats-flower { display: grid; place-items: center; color: #a4b64d; font-size: 35px; }
+	.places { padding-top: 77px; padding-bottom: 95px; background: #efeee8; }
+	.section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 36px; }
+	.section-heading h2 { margin-top: 21px; }
+	.section-heading > p { margin-bottom: 4px; color: #85847b; font-size: 11px; line-height: 1.7; }
+	.place-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; align-items: start; }
+	.place-image { position: relative; height: 190px; overflow: hidden; background: #d4d1c5; }
+	.place-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .5s ease; }
+	.place-card:hover .place-image img { transform: scale(1.04); }
+	.photo-credit { min-height: 14px; margin: 7px 0 0; color: #77776e; font-size: 9px; line-height: 1.5; }
+	.photo-credit a { text-decoration: underline; text-underline-offset: 2px; }
+	.place-number, .place-arrow { position: absolute; top: 12px; display: grid; place-items: center; width: 29px; height: 29px; background: #f7f5ef; font-size: 9px; }
+	.place-number { left: 12px; }
+	.place-arrow { right: 12px; z-index: 1; color: #bd3670; font-size: 14px; text-decoration: none; }
+	.place-meta { margin-top: 19px; color: #a03b66; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+	.place-card h3 { margin: 8px 0 8px; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
+	.place-card h3 a { text-decoration: none; }
+	.place-card p { margin-bottom: 0; color: #77776e; font-size: 11px; line-height: 1.7; }
+	.explore-pages { display: flex; align-items: center; gap: 28px; margin-top: 38px; padding-top: 22px; border-top: 1px solid #d9d7ce; }
+	.explore-pages p { margin: 0 auto 0 0; color: #77776e; font-family: Georgia, serif; font-size: 19px; }
+	.explore-pages a { padding-bottom: 6px; border-bottom: 1px solid #bd3670; text-decoration: none; font-size: 10px; font-weight: 700; }
+	.explore-pages a span { margin-left: 10px; color: #bd3670; }
+	.festival-band { display: grid; grid-template-columns: .95fr 1.05fr; background: #34372d; color: #f7f5ef; }
+	.festival-art { min-height: 565px; position: relative; overflow: hidden; background: #a8b451; }
+	.festival-circle { position: absolute; border-radius: 50%; }
+	.circle-back { width: 440px; height: 440px; top: 40px; left: -60px; background: #bd3670; }
+	.circle-front { width: 310px; height: 310px; top: 170px; left: 140px; background: #e9b657; mix-blend-mode: multiply; }
+	.festival-kiping { position: absolute; display: grid; place-items: center; top: 140px; left: 120px; width: 220px; height: 220px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #f7f5ef; font-size: 90px; }
+	.art-caption { position: absolute; bottom: 32px; left: 35px; color: rgba(36,37,30,.7); font-size: 8px; letter-spacing: .17em; }
+	.festival-content { padding: 74px 13% 55px 11%; }
+	.festival-content .section-label { color: #c4c3b9; }
+	.festival-content h2 { margin-top: 30px; color: #f7f5ef; }
+	.festival-content h2 em { color: #d5df8e; }
+	.festival-lede { max-width: 360px; margin: 21px 0 34px; color: #c5c4ba; font-size: 12px; line-height: 1.8; }
+	.tradition { display: grid; grid-template-columns: 94px 1fr 20px; gap: 15px; padding: 19px 0; border-top: 1px solid rgba(255,255,255,.18); }
+	.tradition-date { padding-top: 5px; color: #d5df8e; font-size: 8px; letter-spacing: .11em; }
+	.tradition h3 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 17px; font-weight: 400; }
+	.tradition p { margin: 0; color: #c5c4ba; font-size: 10px; line-height: 1.65; }
+	.tradition-mark { color: #d5df8e; }
+	.festival-footnote { margin: 22px 0 0; color: #aaa99f; font-size: 7px; line-height: 1.7; letter-spacing: .08em; }
+	.plan { padding-top: 86px; padding-bottom: 77px; }
+	.plan-main { display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; align-items: end; margin-top: 28px; }
+	.plan-aside { display: flex; align-items: center; gap: 28px; }
+	.plan-aside p { max-width: 270px; margin-bottom: 0; }
+	.round-link { width: 92px; height: 92px; flex: 0 0 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border: 1px solid #d6d3ca; border-radius: 50%; text-decoration: none; }
+	.round-link span { font-size: 7px; line-height: 1.5; letter-spacing: .1em; }
+	.round-link b { color: #bd3670; font-size: 14px; }
+	.route-line { display: flex; align-items: center; gap: 12px; margin-top: 48px; color: #7c7c72; font-size: 8px; letter-spacing: .13em; }
+	.route-line i { width: 60px; height: 1px; background: #cfccc2; }
+	.route-line b { color: #bd3670; font-size: 16px; }
+	.travel-details { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; margin-top: 34px; padding-top: 24px; border-top: 1px solid #dfddd5; }
+	.travel-label { margin-bottom: 11px; color: #a03b66; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+	.travel-details h3 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
+	.travel-details article > p:not(.travel-label), .travel-details li { color: #74746c; font-size: 11px; line-height: 1.8; }
+	.travel-details article > p:not(.travel-label) { margin-bottom: 0; }
+	.travel-details ul { margin: 0; padding: 0; list-style: none; }
+	.travel-details li + li { margin-top: 5px; }
+	.travel-details li strong { color: #24251e; }
+	.travel-caution { margin: 26px 0 0; color: #8d8c82; font-size: 8px; line-height: 1.7; letter-spacing: .08em; }
+	.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; padding: 82px 11.2% 92px; background: #34372d; color: #f7f5ef; }
+	.contact .section-label { color: #c4c3b9; }
+	.contact .section-label span { color: #d5df8e; }
+	.contact h2 { margin-top: 29px; }
+	.contact h2 em { color: #d5df8e; }
+	.contact-copy > p { max-width: 360px; margin-top: 20px; color: #c5c4ba; font-size: 12px; line-height: 1.8; }
+	.site-footer { min-height: 95px; padding: 20px 7.1%; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 14px 30px; background: #eae8df; }
+	.footer-brand { grid-column: 1; }
+	.site-footer > p { margin: 0; color: #77776e; font-size: 10px; }
+	.back-top { justify-self: end; text-decoration: none; font-size: 8px; letter-spacing: .12em; }
+	.footer-note { grid-column: 1 / -1; color: #99988e; font-size: 7px; letter-spacing: .13em; }
+	@media (min-width: 1450px) { .hero, .site-header, .site-footer { padding-left: max(7.1%, calc((100% - 1300px)/2)); padding-right: max(7.1%, calc((100% - 1300px)/2)); } }
+	@media (max-width: 800px) {
+		.site-header { height: 68px; padding: 0 5%; }
+		.site-header nav { gap: 17px; font-size: 10px; }
+		.site-header nav a[href="/festivals"] { display: none; }
+		.hero { min-height: 760px; padding: 48px 7% 0; grid-template-columns: 1fr; align-content: start; }
+		.hero-copy { padding-bottom: 0; }
+		.hero-art { height: 330px; max-width: 540px; width: 100%; margin: 8px auto 42px; }
+		.hero-photo { inset: 20px 14px 18px 24px; }
+		.sun-disc { width: 72px; height: 72px; right: 30px; }
+		.kiping { width: 67px; height: 67px; }
+		.kiping-two { width: 43px; height: 43px; }
+		.kiping-three { width: 43px; height: 43px; }
+		.hero-index { display: none; }
+		.section-wrap { padding-left: 7%; padding-right: 7%; }
+		.intro { padding-top: 74px; padding-bottom: 65px; }
+		.intro-content { gap: 25px; }
+		.places { padding-top: 65px; padding-bottom: 70px; }
+		.place-grid { grid-template-columns: repeat(2, 1fr); gap: 34px 20px; }
+		.festival-content { padding: 60px 8%; }
+		.festival-art { min-height: 450px; }
+		.plan-main { gap: 28px; }
+		.contact { gap: 35px; padding-left: 7%; padding-right: 7%; }
+	}
+	@media (max-width: 540px) {
+		.site-header nav { gap: 12px; }
+		.hero { min-height: 710px; }
+		.hero-art { height: 280px; margin-top: 0; }
+		.hero-bottom { left: 7%; right: 7%; font-size: 7px; }
+		.intro-content, .plan-main { grid-template-columns: 1fr; gap: 22px; }
+		.intro-note { max-width: none; }
+		.stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+		.stats-flower { display: none; }
+		.section-heading { align-items: start; flex-direction: column; gap: 16px; }
+		.section-heading > p br { display: none; }
+		.place-grid { grid-template-columns: 1fr; gap: 32px; }
+		.place-image { height: 220px; }
+		.explore-pages { align-items: flex-start; flex-direction: column; gap: 14px; }
+		.explore-pages p { margin-bottom: 4px; }
+		.festival-band { grid-template-columns: 1fr; }
+		.festival-art { min-height: 330px; }
+		.circle-back { width: 330px; height: 330px; top: 14px; left: -25px; }
+		.circle-front { width: 230px; height: 230px; top: 80px; left: 120px; }
+		.festival-kiping { width: 160px; height: 160px; top: 90px; left: 70px; font-size: 65px; }
+		.festival-content { padding: 54px 7% 48px; }
+		.tradition { grid-template-columns: 75px 1fr 15px; gap: 9px; }
+		.plan { padding-top: 65px; padding-bottom: 60px; }
+		.plan-aside { align-items: flex-start; }
+		.travel-details { grid-template-columns: 1fr; gap: 25px; }
+		.contact { grid-template-columns: 1fr; }
+		.site-footer { grid-template-columns: 1fr auto; padding: 22px 7%; }
+		.site-footer > p { grid-column: 1 / -1; grid-row: 2; }
+		.back-top { grid-column: 2; grid-row: 1; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) { scroll-behavior: auto; }
+		.place-image img { transition: none; }
+	}
+</style>
