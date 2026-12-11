@@ -29,14 +29,14 @@ const contactStatus = Astro.url.searchParams.get('contact');
 				<p class="hero-intro">Harvest colors. Heritage in stone.</p>
 				<div class="hero-index"><span>14°</span> 50′ N &nbsp;·&nbsp; 121° 35′ E</div>
 			</div>
-			<div class="hero-art" role="img" aria-label="Pahiyas Festival decorations above San Luis Obispo Parish Church in Lucban, Quezon">
+			<div class="hero-art" role="img" aria-label="Colorful kiping-inspired shapes representing Lucban and Tayabas">
 				<div class="sun-disc"></div>
-				<div class="hero-photo"></div>
+				<div class="hero-artwork"></div>
 				<div class="kiping kiping-one"></div>
 				<div class="kiping kiping-two"></div>
 				<div class="kiping kiping-three"></div>
 				<div class="hero-stamp"><span>LUCBAN</span><i>✳</i><span>TAYABAS</span></div>
-				<p class="photo-caption">PAHIYAS FESTIVAL <span>·</span> PHOTO PROVIDED BY SITE OWNER</p>
+				<p class="art-caption">LUCBAN <span>·</span> TAYABAS</p>
 			</div>
 			<div class="hero-bottom">
 				<span>LOCAL COLOR, OLD SOUL</span>
@@ -76,18 +76,20 @@ const contactStatus = Astro.url.searchParams.get('contact');
 				{featuredHighlights.map((place) => (
 					<article class={`place-card ${place.className}`}>
 						<div class={`place-image ${place.className}`}>
-							<img src={place.image} alt={place.imageAlt} loading="lazy" />
+							{place.image && <img src={place.image} alt={place.imageAlt} loading="lazy" />}
 							<span class="place-number">{place.number}</span>
 							<a class="place-arrow" href={place.href} aria-label={`Explore ${place.title}`}>↗</a>
 						</div>
-						{place.className === 'festival-card' ? (
-							<p class="photo-credit">{place.credit}</p>
-						) : (
-							<p class="photo-credit">
-								<a href={place.sourceUrl} target="_blank" rel="noreferrer">{place.credit}</a>
-								<span> · </span>
-								<a href={place.licenseUrl} target="_blank" rel="noreferrer">{place.license}</a>
-							</p>
+						{place.credit && (
+							place.className === 'festival-card' ? (
+								<p class="photo-credit">{place.credit}</p>
+							) : (
+								<p class="photo-credit">
+									<a href={place.sourceUrl} target="_blank" rel="noreferrer">{place.credit}</a>
+									<span> · </span>
+									<a href={place.licenseUrl} target="_blank" rel="noreferrer">{place.license}</a>
+								</p>
+							)
 						)}
 						<div class="place-meta">{place.type}</div>
 						<h3><a href={place.href}>{place.title}</a></h3>
@@ -201,7 +203,7 @@ const contactStatus = Astro.url.searchParams.get('contact');
 	.hero-index { margin-top: 54px; color: #85847a; font-size: 9px; letter-spacing: .11em; }
 	.hero-index span { color: #bd3670; font-family: Georgia, serif; font-size: 20px; letter-spacing: 0; }
 	.hero-art { position: relative; height: 450px; margin: -4px 0 34px 22px; }
-	.hero-photo { position: absolute; inset: 30px 19px 25px 35px; background: linear-gradient(180deg,rgba(26,42,29,.03),rgba(26,42,29,.2)),url('/images/pahiyas-lucban.jpg') center 53%/cover; clip-path: polygon(13% 0,100% 0,100% 88%,83% 100%,0 100%,0 15%); }
+	.hero-artwork { position: absolute; inset: 30px 19px 25px 35px; background: linear-gradient(135deg, #d5df8e, #a8b451 54%, #e9b657); clip-path: polygon(13% 0,100% 0,100% 88%,83% 100%,0 100%,0 15%); }
 	.sun-disc { position: absolute; top: 3px; right: 51px; width: 100px; height: 100px; border-radius: 50%; background: #d3db83; mix-blend-mode: multiply; z-index: 1; }
 	.kiping { position: absolute; z-index: 2; width: 88px; height: 88px; clip-path: polygon(50% 0,62% 30%,94% 16%,79% 49%,100% 68%,66% 70%,64% 100%,43% 75%,15% 97%,26% 64%,0 44%,34% 39%,32% 8%); }
 	.kiping-one { bottom: 1px; left: 3px; background: #bd3670; transform: rotate(-12deg); }
@@ -209,8 +211,8 @@ const contactStatus = Astro.url.searchParams.get('contact');
 	.kiping-three { right: 0; bottom: 73px; width: 54px; height: 54px; background: #e7a54a; transform: rotate(23deg); }
 	.hero-stamp { position: absolute; right: 20px; bottom: 2px; display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #f7f5ef; font-size: 8px; letter-spacing: .13em; }
 	.hero-stamp i { color: #bd3670; font-size: 14px; font-style: normal; }
-	.photo-caption { position: absolute; left: 40px; bottom: -7px; color: #77786e; font-size: 8px; letter-spacing: .13em; }
-	.photo-caption span { color: #bd3670; }
+	.art-caption { position: absolute; left: 40px; bottom: -7px; color: #77786e; font-size: 8px; letter-spacing: .13em; }
+	.art-caption span { color: #bd3670; }
 	.hero-bottom { position: absolute; bottom: 0; left: 7.1%; right: 7.1%; display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid #d8d6cd; color: #7b7b72; font-size: 8px; letter-spacing: .14em; }
 	.hero-bottom b { margin-left: 12px; color: #bd3670; font-size: 13px; }
 	.section-wrap { padding-left: 11.2%; padding-right: 11.2%; }
@@ -304,7 +306,7 @@ const contactStatus = Astro.url.searchParams.get('contact');
 		.hero { min-height: 760px; padding: 48px 7% 0; grid-template-columns: 1fr; align-content: start; }
 		.hero-copy { padding-bottom: 0; }
 		.hero-art { height: 330px; max-width: 540px; width: 100%; margin: 8px auto 42px; }
-		.hero-photo { inset: 20px 14px 18px 24px; }
+		.hero-artwork { inset: 20px 14px 18px 24px; }
 		.sun-disc { width: 72px; height: 72px; right: 30px; }
 		.kiping { width: 67px; height: 67px; }
 		.kiping-two { width: 43px; height: 43px; }

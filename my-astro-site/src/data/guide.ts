@@ -123,8 +123,8 @@ export const festivals = [
 		copy: 'The feast of San Isidro Labrador fills the procession route with homes decorated in colorful kiping, local produce, and handmade displays.',
 		visitorNote: 'Displays, procession routes, and event times vary. Check Lucban’s current announcements before you go.',
 		className: 'festival-card',
-		image: '/images/pahiyas-lucban.jpg',
-		imageAlt: 'Pahiyas Festival banner above San Luis Obispo Parish Church in Lucban',
+		image: '/images/festival-pahiyas.jpg',
+		imageAlt: 'A colorful Pahiyas Festival display decorating a home in Lucban',
 		credit: 'Photo provided by the site owner',
 	},
 	{
@@ -140,6 +140,9 @@ export const festivals = [
 		copy: 'The Parada ng Baliskog is often held in early May, followed by the May 15 Hagisan ng Suman. Check the current town program.',
 		visitorNote: 'Festival activities and schedules can change year to year; confirm details with the City of Tayabas.',
 		className: 'tayabas-festival-card',
+		image: '/images/festival-mayohan-tayabas.jpg',
+		imageAlt: 'A festival procession and crowd during Mayohan sa Tayabas',
+		credit: 'Photo provided by the site owner',
 	},
 	{
 		slug: 'parada-ng-baliskog',
@@ -153,6 +156,9 @@ export const festivals = [
 			'The parade is commonly scheduled early in May as part of Mayohan sa Tayabas. The route and program are set locally each year.',
 		copy: 'A parade of decorated baliskog arches and community groups. Check the current Mayohan program for its route and schedule.',
 		visitorNote: 'Arrive early, keep parade routes clear, and follow instructions from organizers and local officials.',
+		image: '/images/parada-ng-baliskog.jpg',
+		imageAlt: 'Festival performers in traditional attire at a Tayabas parade',
+		credit: 'Photo provided by the site owner',
 	},
 	{
 		slug: 'hagisan-ng-suman',
@@ -166,6 +172,9 @@ export const festivals = [
 			'It is associated with the May 15 celebrations in Tayabas. The exact timing and arrangements depend on the current year’s program.',
 		copy: 'A lively May 15 tradition of sharing suman and treats with festival-goers. Check event details before travelling.',
 		visitorNote: 'Be considerate in crowds, follow safety directions, and avoid blocking roads or parade participants.',
+		image: '/images/hagisan-ng-suman.jpg',
+		imageAlt: 'Festival-goers reaching up for treats during Hagisan ng Suman',
+		credit: 'Photo provided by the site owner',
 	},
 ];
 

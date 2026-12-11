@@ -33,7 +33,7 @@ import { festivals } from '../data/guide';
 					<article class="festival" id={festival.slug}>
 						{festival.image && (
 							<figure class="festival-photo">
-								<img src={festival.image} alt={festival.imageAlt} loading="lazy" />
+								<img src={festival.image} alt={festival.imageAlt} loading="lazy" decoding="async" />
 								<figcaption>{festival.credit}</figcaption>
 							</figure>
 						)}
